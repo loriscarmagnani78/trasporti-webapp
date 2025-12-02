@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Richieste Trasporto</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 30px auto; padding: 20px; background: #f7f7f7; }
+    h2 { text-align: center; }
+    label, select, input { display: block; width: 100%; margin-bottom: 10px; }
+    button { padding: 10px; width: 100%; background: #0077cc; color: white; border: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+    th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h2>Richiesta Trasporto</h2>
+  <form id="form">
+    <label>Data: <input type="date" id="data" required></label>
+    <label>Ora: <input type="time" id="ora" required></label>
+    <label>Mezzo:
+      <select id="mezzo" required>
+        <option value="">-- Seleziona --</option>
+        <option>Bilico 13.6mt</option>
+        <option>Motrice da 9,6mt</option>
+        <option>Motrice piccola</option>
+        <option>Daily</option>
+        <option>Furgonato</option>
+      </select>
+    </label>
+
+const richiesta = {
+        data: form.data.value,
+        ora: form.ora.value,
+        mezzo: form.mezzo.value,
+        colli: form.colli.value,
+        carico: caricoInput.value,
+        scarico: scaricoInput.value
+      };
+      richieste.push(richiesta);
+      localStorage.setItem('richieste', JSON.stringify(richieste));
+
+      if (!carichiSalvati.includes(richiesta.carico)) {
+        carichiSalvati.push(richiesta.carico);
+        localStorage.setItem('carichi', JSON.stringify(carichiSalvati));
+      }
+
+      if (!scarichiSalvati.includes(richiesta.scarico)) {
+        scarichiSalvati.push(richiesta.scarico);
+        localStorage.setItem('scarichi', JSON.stringify(scarichiSalvati));
+      }
+
+      aggiornaLista();
+      form.reset();
+    };
+
+    function aggiornaLista() {
+      lista.innerHTML = "";
+      richieste.forEach(r => {
+        const row = document.createElement('tr');
+        row.innerHTML = <td>r.data</td><td>{r.ora}</td><td>r.mezzo</td><td>{r.colli}</td><td>r.carico</td><td>{r.scarico}</td>;
+        lista.appendChild(row);
+      });
+
+      carichiList.innerHTML = carichiSalvati.map(c => <option value="c">).join("");
+      scarichiList.innerHTML = scarichiSalvati.map(s => <option value="{s}">).join("");
+    }
+
+    function exportCSV() {
+<label>Numero Colli: <input type="number" id="colli" min="1" required></label>
+    <label>Carico:
+      <input list="carichi" id="carico" required>
+      <datalist id="carichi"></datalist>
+    </label>
+    <label>Scarico:
+      <input list="scarichi" id="scarico" required>
+      <datalist id="scarichi"></datalist>
+    </label>
+    <button type="submit">Salva Richiesta</button>
+  </form>
+
+  <button onclick="exportCSV()">Esporta in CSV</button>
+
+  <table id="lista">
+    <thead>
+      <tr><th>Data</th><th>Ora</th><th>Mezzo</th><th>Colli</th><th>Carico</th><th>Scarico</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('form');
+    const lista = document.querySelector('#lista tbody');
+    const carichiList = document.getElementById('carichi');
+    const scarichiList = document.getElementById('scarichi');
+    const caricoInput = document.getElementById('carico');
+    const scaricoInput = document.getElementById('scarico');
+
+    let richieste = JSON.parse(localStorage.getItem('richieste') || '[]');
+    let carichiSalvati = JSON.parse(localStorage.getItem('carichi') || '[]');
+    let scarichiSalvati = JSON.parse(localStorage.getItem('scarichi') || '[]');
+
+    aggiornaLista();
+
+    form.onsubmit = e => {
+      e.preventDefault();
+let csv = "Data,Ora,Mezzo,Colli,Carico,Scarico\n";
+      richieste.forEach(r => {
+        csv += r.data,{r.ora},r.mezzo,{r.colli},r.carico,{r.scarico}\n;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "richieste_trasporto.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
+
+
